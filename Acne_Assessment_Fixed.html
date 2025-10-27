@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acne Management Assessment Activity</title>
+    <style>
+        @media print {
+            @page {
+                size: letter;
+                margin: 0.5in;
+            }
+            
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            input[type="text"], input[type="radio"], input[type="checkbox"], textarea {
+                border: 1px solid #333 !important;
+            }
+            
+            .no-print {
+                display: none;
+            }
+            
+            /* Show selected radio buttons in print */
+            input[type="radio"]:checked::before {
+                content: "✓";
+                display: block;
+                text-align: center;
+                font-weight: bold;
+                color: #000;
+            }
+            
+            /* Make text inputs visible in print */
+            input[type="text"] {
+                background: white !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            font-size: 9px;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2C5F7C 0%, #1a3a4a 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .student-info {
+            background: linear-gradient(135deg, #4A90A4 0%, #357a8f 100%);
+            padding: 25px 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            border-bottom: 5px solid #2C5F7C;
+        }
+        
+        .info-field {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-field label {
+            color: white;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .info-field input {
+            padding: 10px;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.95);
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            position: relative;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #4A90A4 0%, #357a8f 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-header h2 {
+            font-size: 20px;
+            margin: 0;
+        }
+        
+        .section-header .instruction {
+            font-size: 13px;
+            margin-top: 5px;
+            opacity: 0.95;
+            font-style: italic;
+        }
+        
+        .module-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .module-title h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .module-title p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #4A90A4;
+            border-radius: 5px;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #2C5F7C;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            margin-left: 10px;
+        }
+        
+        .option {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #4A90A4;
+            flex-shrink: 0;
+        }
+        
+        .option label {
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Visual checkmark for selected options */
+        .option.selected {
+            background: #e3f2fd;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .text-answer {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #4A90A4;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .short-answer {
+            width: 200px;
+            padding: 8px;
+            border: 2px solid #4A90A4;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .inline-blank {
+            display: inline-block;
+            width: 150px;
+            padding: 5px 8px;
+            border: none;
+            border-bottom: 2px solid #4A90A4;
+            font-size: 14px;
+            background: transparent;
+        }
+        
+        .matching-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .matching-item .item-text {
+            flex: 1;
+            font-size: 14px;
+        }
+        
+        .matching-item .answer-label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #2C5F7C;
+        }
+        
+        .answer-options {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 2px solid #ffc107;
+        }
+        
+        .answer-options h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .answer-options .option-item {
+            margin: 5px 0;
+            font-size: 13px;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .scenario {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2C5F7C;
+        }
+        
+        .scenario-text {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .scenario-answer {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .scenario-answer label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #2C5F7C;
+        }
+        
+        .tf-options {
+            display: flex;
+            gap: 30px;
+            margin-left: 10px;
+        }
+        
+        .print-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+        
+        .page-break {
+            margin-top: 40px;
+        }
+        
+        /* Answer display styles */
+        .answer-display {
+            display: inline-block;
+            min-width: 30px;
+            padding: 2px 8px;
+            background: #fff;
+            border: 2px solid #4A90A4;
+            border-radius: 3px;
+            font-weight: bold;
+            text-align: center;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎓 Acne Management Assessment Activity</h1>
+            <p class="subtitle">In-Class Acne Management Activity</p>
+        </div>
+        
+        <!-- Student Information -->
+        <div class="student-info">
+            <div class="info-field">
+                <label for="student-name">Student Name:</label>
+                <input type="text" id="student-name" placeholder="Enter your full name">
+            </div>
+            <div class="info-field">
+                <label for="student-id">Student ID:</label>
+                <input type="text" id="student-id" placeholder="Enter your ID">
+            </div>
+            <div class="info-field">
+                <label for="section">Section:</label>
+                <input type="text" id="section" placeholder="Enter your section">
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Module 1 Title -->
+            <div class="module-title">
+                <h2>Module 1: Video-Based Assessment</h2>
+                <p>Complete all sections below</p>
+            </div>
+            
+            <!-- Part A: Multiple Choice -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Part A. Multiple Choice Questions (Questions 1-10)</h2>
+                    <p class="instruction">Select the best answer for each question</p>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 1. What is the primary cause of acne according to dermatological consensus?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a" value="A">
+                            <label for="q1a">A) Poor hygiene</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b" value="B">
+                            <label for="q1b">B) Hormonal changes affecting sebaceous glands</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c" value="C">
+                            <label for="q1c">C) Dietary factors</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d" value="D">
+                            <label for="q1d">D) Bacterial infections alone</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 2. Which topical retinoid is available over-the-counter?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a" value="A">
+                            <label for="q2a">A) Tretinoin</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b" value="B">
+                            <label for="q2b">B) Adapalene</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c" value="C">
+                            <label for="q2c">C) Tazarotene</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d" value="D">
+                            <label for="q2d">D) Isotretinoin</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 3. The "retinoid reaction" typically occurs during which timeframe?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3a" value="A">
+                            <label for="q3a">A) First 24 hours</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3b" value="B">
+                            <label for="q3b">B) First 2-4 weeks</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3c" value="C">
+                            <label for="q3c">C) After 3 months</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3d" value="D">
+                            <label for="q3d">D) Only with prescription retinoids</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 4. Which ingredient should NEVER be combined with benzoyl peroxide?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4a" value="A">
+                            <label for="q4a">A) Salicylic acid</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4b" value="B">
+                            <label for="q4b">B) Niacinamide</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4c" value="C">
+                            <label for="q4c">C) Vitamin C (L-ascorbic acid)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4d" value="D">
+                            <label for="q4d">D) Hyaluronic acid</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 5. What is the recommended starting frequency for benzoyl peroxide in acne-naive patients?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5a" value="A">
+                            <label for="q5a">A) Twice daily immediately</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5b" value="B">
+                            <label for="q5b">B) Once daily, gradually increasing</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5c" value="C">
+                            <label for="q5c">C) Every other day initially</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5d" value="D">
+                            <label for="q5d">D) Weekly application</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 6. Moderate acne is characterized by:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6a" value="A">
+                            <label for="q6a">A) Fewer than 20 comedones</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6b" value="B">
+                            <label for="q6b">B) 20-100 comedones with inflammatory lesions</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6c" value="C">
+                            <label for="q6c">C) Only blackheads and whiteheads</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6d" value="D">
+                            <label for="q6d">D) Presence of nodules and cysts</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 7. The most important counseling point for isotretinoin patients is:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7a" value="A">
+                            <label for="q7a">A) Take with food</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7b" value="B">
+                            <label for="q7b">B) Avoid sun exposure</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7c" value="C">
+                            <label for="q7c">C) Pregnancy prevention (iPLEDGE program)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7d" value="D">
+                            <label for="q7d">D) Monitor liver function</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 8. Which acne lesion type indicates immediate dermatology referral?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8a" value="A">
+                            <label for="q8a">A) Multiple blackheads</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8b" value="B">
+                            <label for="q8b">B) Inflammatory papules</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8c" value="C">
+                            <label for="q8c">C) Nodules and cysts</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8d" value="D">
+                            <label for="q8d">D) Closed comedones</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 9. The primary mechanism of salicylic acid in acne treatment is:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9a" value="A">
+                            <label for="q9a">A) Antibacterial activity</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9b" value="B">
+                            <label for="q9b">B) Comedolytic (pore-unclogging)</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9c" value="C">
+                            <label for="q9c">C) Anti-inflammatory only</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9d" value="D">
+                            <label for="q9d">D) Sebum reduction</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 10. Which statement about acne and diet is most evidence-based?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10a" value="A">
+                            <label for="q10a">A) Chocolate directly causes acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10b" value="B">
+                            <label for="q10b">B) Greasy foods worsen all acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10c" value="C">
+                            <label for="q10c">C) High-glycemic foods may worsen acne in some patients</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10d" value="D">
+                            <label for="q10d">D) Diet has no impact on acne</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page Break -->
+            <div class="page-break"></div>
+            
+            <!-- Part B: True/False -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Part B. True / False Questions (Questions 11-20)</h2>
+                    <p class="instruction">Mark each statement as True or False</p>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 11. Acne is caused by poor hygiene and dirty skin.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q11" id="q11t" value="True">
+                            <label for="q11t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q11" id="q11f" value="False">
+                            <label for="q11f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 12. Benzoyl peroxide can bleach clothing and bedding.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q12" id="q12t" value="True">
+                            <label for="q12t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q12" id="q12f" value="False">
+                            <label for="q12f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 13. All retinoids require a prescription.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q13" id="q13t" value="True">
+                            <label for="q13t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q13" id="q13f" value="False">
+                            <label for="q13f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 14. Comedones are the earliest form of acne lesions.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q14" id="q14t" value="True">
+                            <label for="q14t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q14" id="q14f" value="False">
+                            <label for="q14f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 15. Isotretinoin can be prescribed by any healthcare provider.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q15" id="q15t" value="True">
+                            <label for="q15t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q15" id="q15f" value="False">
+                            <label for="q15f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 16. Stress directly causes acne.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q16" id="q16t" value="True">
+                            <label for="q16t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q16" id="q16f" value="False">
+                            <label for="q16f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 17. Topical antibiotics should always be used with benzoyl peroxide.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q17" id="q17t" value="True">
+                            <label for="q17t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q17" id="q17f" value="False">
+                            <label for="q17f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 18. Acne only affects teenagers.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q18" id="q18t" value="True">
+                            <label for="q18t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q18" id="q18f" value="False">
+                            <label for="q18f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 19. Nodular acne requires immediate dermatology referral.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q19" id="q19t" value="True">
+                            <label for="q19t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q19" id="q19f" value="False">
+                            <label for="q19f">False</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 20. Salicylic acid and benzoyl peroxide can be used together safely.</div>
+                    <div class="tf-options">
+                        <div class="option">
+                            <input type="radio" name="q20" id="q20t" value="True">
+                            <label for="q20t">True</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q20" id="q20f" value="False">
+                            <label for="q20f">False</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page Break -->
+            <div class="page-break"></div>
+            
+            <!-- Part C: Matching -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Part C. Matching Questions (Questions 21-25)</h2>
+                    <p class="instruction">Match each acne treatment with its PRIMARY mechanism of action</p>
+                </div>
+                
+                <div class="answer-options">
+                    <h4>Answer Options:</h4>
+                    <div class="option-item"><strong>A)</strong> Normalizes follicular keratinization</div>
+                    <div class="option-item"><strong>B)</strong> Releases oxygen to kill anaerobic bacteria</div>
+                    <div class="option-item"><strong>C)</strong> Comedolytic exfoliation</div>
+                    <div class="option-item"><strong>D)</strong> Inhibits bacterial protein synthesis</div>
+                    <div class="option-item"><strong>E)</strong> Dramatically reduces sebum production</div>
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>Question 21.</strong> Benzoyl Peroxide</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="q21" maxlength="1" placeholder="A-E" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>Question 22.</strong> Salicylic Acid</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="q22" maxlength="1" placeholder="A-E" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>Question 23.</strong> Adapalene</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="q23" maxlength="1" placeholder="A-E" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>Question 24.</strong> Clindamycin</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="q24" maxlength="1" placeholder="A-E" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>Question 25.</strong> Isotretinoin</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="q25" maxlength="1" placeholder="A-E" style="width: 60px;">
+                </div>
+            </div>
+            
+            <!-- Part D: Fill-in-the-Blank -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Part D. Fill-in-the-Blank Questions (Questions 26-30)</h2>
+                    <p class="instruction">Complete each statement with the appropriate term</p>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 26. The four main etiologic factors in acne development are: follicular hyperproliferation, increased <input type="text" class="inline-blank"> production, C. acnes colonization, and inflammation.</div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 27. The <input type="text" class="inline-blank"> program is mandatory for isotretinoin prescribing to prevent fetal exposure.</div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 28. Patients should be counseled that acne improvement typically requires <input type="text" class="inline-blank" style="width: 80px;"> months of consistent treatment.</div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 29. The earliest pathologic lesion in acne development is the <input type="text" class="inline-blank" style="width: 200px;">.</div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 30. Topical retinoids are considered the <input type="text" class="inline-blank"> standard for acne treatment because they target the earliest lesion.</div>
+                </div>
+            </div>
+            
+            <!-- Page Break -->
+            <div class="page-break"></div>
+            
+            <!-- Part E: Video Content Matching -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Part E. Video Content Matching Exercise: Acne Types, Treatments & Prevention</h2>
+                    <p class="instruction">Match each item in Column A with the correct description in Column B</p>
+                </div>
+                
+                <div class="answer-options">
+                    <h4>Column B (Descriptions A-O):</h4>
+                    <div class="option-item"><strong>A.</strong> Severe form with interconnected cysts and widespread lesions</div>
+                    <div class="option-item"><strong>B.</strong> Oral antibiotics like doxycycline and minocycline for moderate-to-severe acne</div>
+                    <div class="option-item"><strong>C.</strong> Characterized by blackheads and whiteheads</div>
+                    <div class="option-item"><strong>D.</strong> Anti-androgen medication used in females to regulate hormones</div>
+                    <div class="option-item"><strong>E.</strong> Reduces bacteria and inflammation in acne treatment</div>
+                    <div class="option-item"><strong>F.</strong> Severe, deep, and painful cysts that can lead to scarring</div>
+                    <div class="option-item"><strong>G.</strong> Normalize keratinization and prevent follicular blockage</div>
+                    <div class="option-item"><strong>H.</strong> Products that don't clog pores, recommended for acne prevention</div>
+                    <div class="option-item"><strong>I.</strong> Procedure that reduces acne lesions and improves skin texture</div>
+                    <div class="option-item"><strong>J.</strong> Dietary factors that may exacerbate acne outbreaks</div>
+                    <div class="option-item"><strong>K.</strong> Bacterial species that proliferates in acne-prone skin</div>
+                    <div class="option-item"><strong>L.</strong> Oil-producing glands that become overactive in acne</div>
+                    <div class="option-item"><strong>M.</strong> Red, swollen lesions such as papules, pustules, and nodules</div>
+                    <div class="option-item"><strong>N.</strong> Oral contraceptives or anti-androgens used in female patients</div>
+                    <div class="option-item"><strong>O.</strong> Most effective oral retinoid for severe cystic acne</div>
+                </div>
+                
+                <h4 style="color: #2C5F7C; margin: 20px 0 15px 0;">Column A (Items 1-15):</h4>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>1.</strong> Comedonal acne</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e1" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>2.</strong> Benzoyl peroxide</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e2" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>3.</strong> Isotretinoin</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e3" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>4.</strong> Cystic acne</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e4" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>5.</strong> Topical retinoids</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e5" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>6.</strong> Tetracyclines</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e6" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>7.</strong> Non-comedogenic products</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e7" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>8.</strong> Chemical peels</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e8" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>9.</strong> Acne conglobata</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e9" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>10.</strong> Spironolactone</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e10" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>11.</strong> High-glycemic foods</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e11" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>12.</strong> C. acnes</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e12" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>13.</strong> Sebaceous glands</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e13" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>14.</strong> Inflammatory acne</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e14" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+                
+                <div class="matching-item">
+                    <span class="item-text"><strong>15.</strong> Hormonal therapy</span>
+                    <span class="answer-label">Answer:</span>
+                    <input type="text" class="short-answer" name="e15" maxlength="1" placeholder="A-O" style="width: 60px;">
+                </div>
+            </div>
+            
+            <!-- Page Break -->
+            <div class="page-break"></div>
+            
+            <!-- Module 2 -->
+            <div class="module-title">
+                <h2>Module 2: Knowledge Assessment – Acne Fundamentals</h2>
+                <p>Demonstrate your understanding of acne pathophysiology and classification</p>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <h2>Module 2 Questions (Questions 1-9)</h2>
+                    <p class="instruction">Select the best answer for each question</p>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 1. Which of the following is the INITIAL pathologic lesion in acne vulgaris development?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q1" id="m2q1a" value="A">
+                            <label for="m2q1a">A) Open comedo</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q1" id="m2q1b" value="B">
+                            <label for="m2q1b">B) Microcomedone</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q1" id="m2q1c" value="C">
+                            <label for="m2q1c">C) Papule</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q1" id="m2q1d" value="D">
+                            <label for="m2q1d">D) Closed comedo</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 2. A 16-year-old male presents with 25 papules and 18 pustules on his face and upper back. How would you classify the severity of his acne?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q2" id="m2q2a" value="A">
+                            <label for="m2q2a">A) Mild acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q2" id="m2q2b" value="B">
+                            <label for="m2q2b">B) Moderate acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q2" id="m2q2c" value="C">
+                            <label for="m2q2c">C) Severe nodulocystic acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q2" id="m2q2d" value="D">
+                            <label for="m2q2d">D) Acne conglobata</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 3. What causes the dark appearance of blackheads (open comedones)?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q3" id="m2q3a" value="A">
+                            <label for="m2q3a">A) Accumulation of dirt in the pore</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q3" id="m2q3b" value="B">
+                            <label for="m2q3b">B) Bacterial colonization by C. acnes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q3" id="m2q3c" value="C">
+                            <label for="m2q3c">C) Oxidation of melanin and lipids</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q3" id="m2q3d" value="D">
+                            <label for="m2q3d">D) Blood vessel dilation</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 4. Which of the following is NOT one of the four main etiologic factors in acne development?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q4" id="m2q4a" value="A">
+                            <label for="m2q4a">A) Follicular hyperproliferation</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q4" id="m2q4b" value="B">
+                            <label for="m2q4b">B) Increased sebum production</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q4" id="m2q4c" value="C">
+                            <label for="m2q4c">C) Poor facial hygiene</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q4" id="m2q4d" value="D">
+                            <label for="m2q4d">D) Cutibacterium acnes proliferation</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 5. A 28-year-old female athlete presents with acne lesions primarily on her forehead where her helmet contacts the skin. This is MOST consistent with:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q5" id="m2q5a" value="A">
+                            <label for="m2q5a">A) Hormonal acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q5" id="m2q5b" value="B">
+                            <label for="m2q5b">B) Acne mechanica</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q5" id="m2q5c" value="C">
+                            <label for="m2q5c">C) Comedonal acne</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q5" id="m2q5d" value="D">
+                            <label for="m2q5d">D) Fungal acne (Malassezia folliculitis)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 6. What distinguishes papules from pustules in inflammatory acne?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q6" id="m2q6a" value="A">
+                            <label for="m2q6a">A) Size of the lesion</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q6" id="m2q6b" value="B">
+                            <label for="m2q6b">B) Depth of the lesion</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q6" id="m2q6c" value="C">
+                            <label for="m2q6c">C) Presence of purulent content</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q6" id="m2q6d" value="D">
+                            <label for="m2q6d">D) Association with scarring</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 7. Which acne lesion type represents the GREATEST risk for permanent scarring and requires immediate dermatology referral?</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q7" id="m2q7a" value="A">
+                            <label for="m2q7a">A) Multiple closed comedones</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q7" id="m2q7b" value="B">
+                            <label for="m2q7b">B) 15-20 inflammatory papules</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q7" id="m2q7c" value="C">
+                            <label for="m2q7c">C) Nodules and cysts</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q7" id="m2q7d" value="D">
+                            <label for="m2q7d">D) Open comedones with few pustules</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 8. Higher colony counts of Cutibacterium acnes in acne patients contribute to inflammation primarily through:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q8" id="m2q8a" value="A">
+                            <label for="m2q8a">A) Direct cytotoxic effects on keratinocytes</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q8" id="m2q8b" value="B">
+                            <label for="m2q8b">B) Production of enzymes and triggering immune response</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q8" id="m2q8c" value="C">
+                            <label for="m2q8c">C) Blocking sebaceous gland ducts</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q8" id="m2q8d" value="D">
+                            <label for="m2q8d">D) Increasing androgen production</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">Question 9. A patient asks why squeezing whiteheads can make acne worse. The BEST explanation involves:</div>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="m2q9" id="m2q9a" value="A">
+                            <label for="m2q9a">A) Introduction of bacteria from fingers</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q9" id="m2q9b" value="B">
+                            <label for="m2q9b">B) Rupture of follicular wall releasing contents into dermis</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q9" id="m2q9c" value="C">
+                            <label for="m2q9c">C) Increased sebum production from pressure</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="m2q9" id="m2q9d" value="D">
+                            <label for="m2q9d">D) Damage to sebaceous glands</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page Break -->
+            <div class="page-break"></div>
+            
+            <!-- Module 4 -->
+            <div class="module-title">
+                <h2>Module 4: Matching Exercise – Acne Factors & Assessment</h2>
+                <p>Knowledge Checkpoint: Test your understanding of Module 3</p>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <h2>Clinical Scenarios (Scenarios 1-10)</h2>
+                    <p class="instruction">For each clinical scenario, choose the BEST match from Column B (A-J). Each answer may be used once, more than once, or not at all.</p>
+                </div>
+                
+                <div class="answer-options">
+                    <h4>Column B (Answer Options: Exacerbating Factor or Management Action):</h4>
+                    <div class="option-item"><strong>A.</strong> Hormonal factors – premenstrual flare-up</div>
+                    <div class="option-item"><strong>B.</strong> Acne mechanica – friction and pressure</div>
+                    <div class="option-item"><strong>C.</strong> Acne cosmetica – comedogenic cosmetic products</div>
+                    <div class="option-item"><strong>D.</strong> Medication-induced acne – corticosteroids</div>
+                    <div class="option-item"><strong>E.</strong> Refer to dermatology – inadequate OTC response (moderate acne)</div>
+                    <div class="option-item"><strong>F.</strong> Medication-induced acne – anabolic steroids/androgens</div>
+                    <div class="option-item"><strong>G.</strong> Stress exacerbation of existing acne</div>
+                    <div class="option-item"><strong>H.</strong> Immediate dermatology referral – severe nodulocystic acne with scarring</div>
+                    <div class="option-item"><strong>I.</strong> Medication-induced acne – lithium</div>
+                    <div class="option-item"><strong>J.</strong> Dietary factors – dairy consumption</div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 1.</strong> A 24-year-old female reports that her acne consistently worsens approximately one week before her menstrual period, with lesions primarily on her chin and jawline.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s1" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 2.</strong> An 18-year-old male athlete develops acne primarily on his forehead and temples, corresponding to where his football helmet contacts his skin. The acne appeared shortly after starting pre-season training.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s2" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 3.</strong> A 32-year-old female has been using an oil-based foundation and heavy moisturizer for 3 months. She now presents with numerous closed comedones on her cheeks and forehead.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s3" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 4.</strong> A 45-year-old male with rheumatoid arthritis started oral prednisone 40 mg daily 4 weeks ago and now presents with monomorphic pustular eruptions on his chest and back.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s4" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 5.</strong> A 19-year-old female has been using OTC benzoyl peroxide 5% and salicylic acid 2% consistently for 10 weeks but shows no improvement. She has 45 inflammatory papules and 12 pustules on her face.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s5" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 6.</strong> A 28-year-old bodybuilder presents with severe cystic acne on his back, shoulders, and face that began 6 months ago. He denies using any new skincare products.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s6" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 7.</strong> A 21-year-old female college student reports her acne significantly worsens during final exam periods. Between exams, her skin improves noticeably.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s7" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 8.</strong> A 16-year-old male presents with 8 large, painful nodules on his face and upper back. Several areas show early scarring. He has tried OTC benzoyl peroxide for 3 weeks.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s8" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 9.</strong> A 35-year-old female with bipolar disorder controlled on lithium for 8 months now presents with new-onset acneiform eruptions.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s9" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+                
+                <div class="scenario">
+                    <div class="scenario-text"><strong>Scenario 10.</strong> A 22-year-old female reports her acne improved when she stopped consuming dairy products, particularly skim milk, for one month.</div>
+                    <div class="scenario-answer">
+                        <label>Answer:</label>
+                        <input type="text" class="short-answer" name="s10" maxlength="1" placeholder="A-J" style="width: 60px;">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="watermark">OTC prepared by Dr. Samar J. Melhem</div>
+        </div>
+        
+        <!-- Print Button -->
+        <button class="print-button no-print" onclick="prepareForPrint()">💾 Save as PDF / Print</button>
+    </div>
+    
+    <script>
+        // Auto-uppercase input for matching questions
+        document.querySelectorAll('input[type="text"]').forEach(input => {
+            if (input.id !== 'student-name' && input.id !== 'student-id' && input.id !== 'section') {
+                input.addEventListener('input', function(e) {
+                    this.value = this.value.toUpperCase();
+                });
+            }
+        });
+        
+        // Highlight selected radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Remove highlight from all options in this question
+                const parentOptions = this.closest('.options, .tf-options');
+                if (parentOptions) {
+                    parentOptions.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    // Add highlight to selected option
+                    this.closest('.option').classList.add('selected');
+                }
+            });
+        });
+        
+        // Function to prepare form for printing
+        function prepareForPrint() {
+            // Ensure all form values are visible
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                if (input.value) {
+                    input.setAttribute('value', input.value);
+                }
+            });
+            
+            // Trigger print dialog
+            window.print();
+        }
+        
+        // Save form state before printing
+        window.onbeforeprint = function() {
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.setAttribute('value', input.value);
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# ⚡ QUICK START - Deploy in 3 Minutes
+
+## 📥 You Have Downloaded:
+- `index.html` - Landing page
+- `Acne_Assessment_Fixed.html` - Main form (with working save-to-PDF)
+- `README.md` - Full documentation
+- `DEPLOYMENT_GUIDE.md` - Detailed deployment steps
+- `.gitignore` - Git configuration
+
+---
+
+## 🚀 Deploy to GitHub Pages (3 Easy Steps)
+
+### Step 1: Create Repository (1 minute)
+1. Go to: https://github.com/new
+2. Repository name: `acne-assessment`
+3. ✅ Make it **PUBLIC**
+4. ✅ Check "Add a README file"
+5. Click "Create repository"
+
+### Step 2: Upload Files (1 minute)
+1. In your new repo, click "Add file" → "Upload files"
+2. Drag ALL 5 files from the folder
+3. Click "Commit changes"
+
+### Step 3: Enable Pages (1 minute)
+1. Go to **Settings** → **Pages**
+2. Under "Source":
+   - Branch: **main**
+   - Folder: **/ (root)**
+3. Click **"Save"**
+4. ⏱️ Wait 2-3 minutes
+
+### ✅ Done!
+Your form will be live at:
+```
+https://YOUR-USERNAME.github.io/acne-assessment/
+```
+
+---
+
+## 🆘 Getting 404 Error?
+
+**Most Common Fix:**
+- Make sure repository is **PUBLIC** (not Private)
+- Go to Settings → scroll to bottom → Change visibility
+
+**Still not working?**
+1. Wait 5 more minutes (sometimes takes longer)
+2. Read the `DEPLOYMENT_GUIDE.md` for detailed troubleshooting
+
+---
+
+## 🎯 Alternative: Instant Deploy with Netlify
+
+**Even Faster (10 seconds!):**
+1. Go to: https://app.netlify.com/drop
+2. Drag `index.html` and `Acne_Assessment_Fixed.html`
+3. Get instant live link!
+
+(No account needed for basic deploy)
+
+---
+
+## 📖 Need More Help?
+
+- **Full Documentation:** See `README.md`
+- **Step-by-Step Guide:** See `DEPLOYMENT_GUIDE.md`
+- **GitHub Pages Help:** https://docs.github.com/pages
+
+---
+
+## ✨ Features of Your Form
+
+✅ All answers save to PDF (radio buttons + text)
+✅ Student Name, ID, Section fields
+✅ 49 total questions across 3 modules
+✅ Beautiful color-coded design
+✅ Mobile-friendly (best on desktop)
+✅ No data collection - completely private
+
+---
+
+**Good luck with your deployment! 🎓**
+
+Need to update the form later? Just upload new files to GitHub!
